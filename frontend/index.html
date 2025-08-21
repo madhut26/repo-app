@@ -21,7 +21,10 @@
   <ul id="taskList"></ul>
 
   <script>
-    const API_URL = '/api/tasks';
+  const API_BASE = window.location.origin;
+  const API_URL = `${API_BASE}/api/tasks`;
+</script>
+
 
     async function loadTasks() {
       const res = await fetch(API_URL);
