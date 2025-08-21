@@ -4,7 +4,7 @@ const path = require('path');
 const cors = require('cors');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 80;
 
 // Connect to local MongoDB
 mongoose.connect('mongodb://localhost:27017/taskmanager', {
@@ -46,7 +46,7 @@ app.delete('/api/tasks/:id', async (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running at http://localhost:${PORT}`);
 });
 
